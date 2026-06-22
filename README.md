@@ -66,6 +66,42 @@ which sources are actually in use.
 
 ---
 
+## 📱 Using it from a phone (iPhone/Android)
+
+A phone can't run the Python server itself — it just runs the **browser**. So the
+app lives on a computer or a free cloud host, and you open its web address in
+Safari/Chrome on your phone. Two easy options:
+
+### Option A — Free cloud host (recommended, works from anywhere)
+This gives you a permanent link you can open on your iPhone, even on cellular.
+
+1. Make sure this repo is on your GitHub (it is).
+2. Go to **[render.com](https://render.com)** and sign in with GitHub (free).
+3. Click **New → Blueprint**, pick this repo, and confirm. Render reads
+   `render.yaml` and builds it automatically.
+4. After a few minutes you get a URL like `https://football-bet-builder.onrender.com`.
+5. Open that URL in **Safari on your iPhone**. Tap the **Share → Add to Home
+   Screen** to use it like an app.
+
+It starts in demo mode. To use live data, open the service's **Environment** tab
+in Render and add `API_FOOTBALL_KEY` and `ODDS_API_KEY`, then redeploy.
+(Note: the free plan sleeps when idle and takes ~30s to wake on first open.)
+
+### Option B — Run on your own computer, open from your phone on the same Wi-Fi
+1. On a Mac/PC on the same Wi-Fi as your phone:
+   ```bash
+   pip install -r requirements.txt
+   python run.py
+   ```
+2. Find that computer's local IP (Mac: System Settings → Wi-Fi → Details; it
+   looks like `192.168.x.x`).
+3. On your iPhone's Safari, go to `http://192.168.x.x:8000`.
+
+The computer has to stay on and awake. This only works while both devices are on
+the same network.
+
+---
+
 ## API
 
 | Endpoint | Description |

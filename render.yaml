@@ -1,0 +1,19 @@
+# Render.com deployment blueprint.
+# Deploys the Football Bet Builder as a free web service straight from GitHub.
+# Render injects $PORT automatically; run.py already binds to it on 0.0.0.0.
+services:
+  - type: web
+    name: football-bet-builder
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: python run.py
+    envVars:
+      # Pinned so numpy/scipy wheels resolve cleanly.
+      - key: PYTHON_VERSION
+        value: "3.11.9"
+      # Runs in demo (synthetic) mode by default. Add your real keys in the
+      # Render dashboard (Environment tab) to switch to live data:
+      #   API_FOOTBALL_KEY, ODDS_API_KEY
+      - key: DATA_MODE
+        value: auto
