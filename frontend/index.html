@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Football Bet Builder</title>
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="logo">⚽</span>
+      <div>
+        <h1>Football Bet Builder</h1>
+        <p class="tagline">Dixon-Coles modelling · live odds · value &amp; staking</p>
+      </div>
+    </div>
+    <div id="data-badge" class="data-badge">loading…</div>
+  </header>
+
+  <main>
+    <section class="controls card">
+      <div class="control">
+        <label>League</label>
+        <select id="league-select"></select>
+      </div>
+      <div class="control">
+        <label>Bankroll</label>
+        <input id="bankroll" type="number" value="1000" min="1" step="50" />
+      </div>
+      <div class="control">
+        <label>Max fixtures</label>
+        <input id="max-fixtures" type="number" value="12" min="1" max="30" />
+      </div>
+      <button id="scan-btn" class="primary">Scan for value</button>
+    </section>
+
+    <section class="layout">
+      <div class="col-left">
+        <h2>Fixtures</h2>
+        <div id="fixtures" class="fixtures"></div>
+      </div>
+
+      <div class="col-right">
+        <div class="tabs">
+          <button class="tab active" data-tab="value">Top Value Bets</button>
+          <button class="tab" data-tab="analysis">Fixture Analysis</button>
+        </div>
+
+        <div id="tab-value" class="tab-panel active">
+          <div id="value-summary" class="muted">Run a scan or pick a fixture to surface value bets.</div>
+          <div id="value-table"></div>
+        </div>
+
+        <div id="tab-analysis" class="tab-panel">
+          <div id="analysis"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p class="disclaimer">
+      Models produce statistical estimates, not guarantees. Synthetic data is used when no API keys are
+      configured. For research/education — bet responsibly and within your means.
+    </p>
+  </footer>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
